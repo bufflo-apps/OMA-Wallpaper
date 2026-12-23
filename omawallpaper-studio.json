@@ -1,0 +1,53 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Wallpaper changer core only: random photo from my folder (subfolders optional, scan cap 20000, click list item to set exact photo), online photo from Lorem Picsum without a key (author credit + source page shown, newest 30 downloads kept), previous wallpaper (history 50), schedule OFF by default (user enables interval 5-1440 min + source, runs only while app is open, timer starts when enabled). KDE Plasma first: qdbus evaluateScript on every desktop + read-back verify, plasma-apply-wallpaperimage fallback; GNOME/Cinnamon/MATE gsettings, XFCE xfconf-query, LXQt pcmanfm-qt, Sway swaymsg, Hyprland hyprpaper, unknown DE feh/xwallpaper temporary with notice. Progress/done/failed with method and install hints. Pastel caramel landscape icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu.",
+      "features": [
+        "Change now: random photo from my folder (avoids repeating current), click a listed photo to set it directly",
+        "Online photo now: Lorem Picsum, no account/key, photographer credit and source link shown",
+        "Previous wallpaper: go back through the last 50 applied wallpapers",
+        "Schedule OFF by default: user enables interval and source; only while app is open; optional start-on-login in Settings",
+        "KDE Plasma: set on every screen via Plasma shell (qdbus), verified by read-back, plasma-apply-wallpaperimage fallback",
+        "Other desktops as far as tools allow: GNOME/Cinnamon/MATE, XFCE, LXQt, Sway, Hyprland; unknown DE temporary feh/xwallpaper with notice",
+        "Progress, success (with method used) and failure reason with install hint for every change",
+        "Folder scan cap 20000, hidden folders skipped, symlinked folders not followed",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer",
+        "Progress status window for long work: task, current item, real %/bar/done-total or indeterminate (no fake %), completion + failure notifications"
+      ],
+      "github": "",
+      "id": "omawallpaper",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-Wallpaper. Bufflo pick #1 (2026-12-23), Xubuntu 24.04 KDE X11 first, Arch KVM next. Runtime: curl for online photos; KDE needs qdbus (apt qdbus-qt5 / pacman qt6-tools) or plasma-apply-wallpaperimage; folder picker kdialog/zenity optional. PC build/run and real KDE wallpaper change not yet confirmed.",
+      "name": "OMA-Wallpaper",
+      "site": "",
+      "versions": [
+        {
+          "version": "v2",
+          "date": "2026-12-23",
+          "status": "최신",
+          "blocked": false,
+          "memo": "",
+          "note": "v2: progress status window (task/current item/real % or indeterminate, done/total) + completion/failure notifications for long work; preview/confirm and design unchanged. v1 do not build. PC build/run not yet confirmed."
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: folder random change + list click, Lorem Picsum online photo with credit, previous wallpaper, opt-in schedule (off by default), KDE Plasma verified apply + other-DE support, pastel caramel icon, 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Wallpaper (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omawallpaper"
+    }
+  ]
+}

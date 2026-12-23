@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Wallpaper</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mChooseFolder" data-i18n="chooseFolder">Choose photo folder…</button>
+        <button id="mOpenFolder" data-i18n="openFolder">Open photo folder</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mChangeNow" data-i18n="changeNow">Change now (my folder)</button>
+        <button id="mPrevious" data-i18n="previous">Previous wallpaper</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mOnline" data-i18n="onlineNow">Online photo now</button>
+        <button id="mRescan" data-i18n="rescan">Rescan folder</button>
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About / photo credit</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span id="scheduleBadge" class="badge off"></span>
+    <span id="methodBadge" class="badge"></span>
+  </nav>
+  <div id="warnBar" class="warn hidden"></div>
+  <div id="resultBar" class="result hidden"></div>
+</header>
+
+<main>
+  <section id="currentPane">
+    <h2 data-i18n="current">Current wallpaper</h2>
+    <div id="previewBox">
+      <img id="previewImg" class="hidden" alt="">
+      <div id="previewEmpty" class="preview-empty"></div>
+    </div>
+    <div id="currentPath" class="current-path"></div>
+    <div id="creditLine" class="credit"></div>
+    <div class="actions">
+      <button id="changeBtn" class="primary big">🎲 <span data-i18n="changeNow">Change now (my folder)</span></button>
+      <button id="onlineBtn" class="big">🌐 <span data-i18n="onlineNow">Online photo now</span></button>
+      <button id="prevBtn" class="big">↩ <span data-i18n="previous">Previous wallpaper</span></button>
+    </div>
+    <p class="hint" data-i18n="onlineHint">Online photos come from Lorem Picsum (picsum.photos), no account or key needed. The photographer credit is shown above.</p>
+
+    <div class="schedule-box">
+      <label class="row strong"><input type="checkbox" id="scheduleOn">
+        <span data-i18n="schedule">Change automatically on a schedule</span></label>
+      <p class="hint" data-i18n="scheduleHint">Off by default. Nothing changes by itself until you turn this on, and it only runs while this app is open.</p>
+      <div class="row wrap">
+        <label><span data-i18n="every">Every</span>
+          <select id="intervalSel">
+            <option value="5">5</option><option value="10">10</option>
+            <option value="15">15</option><option value="30">30</option>
+            <option value="60">60</option><option value="120">120</option>
+            <option value="360">360</option><option value="1440">1440</option>
+          </select> <span data-i18n="minutes">minutes</span></label>
+        <label><span data-i18n="source">Source</span>
+          <select id="sourceSel">
+            <option value="folder" data-i18n="srcFolder">My folder</option>
+            <option value="online" data-i18n="srcOnline">Online (Lorem Picsum)</option>
+          </select></label>
+        <span id="nextDue" class="next-due"></span>
+      </div>
+    </div>
+  </section>
+
+  <aside id="folderPane">
+    <h2 data-i18n="myFolder">My photo folder</h2>
+    <div class="folder-row">
+      <input id="folderPath" type="text" spellcheck="false">
+      <button id="chooseBtn" data-i18n="choose">Choose…</button>
+      <button id="rescanBtn" data-i18n="rescan">Rescan</button>
+    </div>
+    <label class="row"><input type="checkbox" id="recursiveOn">
+      <span data-i18n="recursive">Include subfolders</span></label>
+    <div id="folderCount" class="folder-count"></div>
+    <input id="search" type="search" autocomplete="off">
+    <div id="fileList"></div>
+    <p class="hint" data-i18n="listHint">Click a photo in the list to set it right away. “Change now” picks one at random.</p>
+  </aside>
+</main>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="onlineSize">Online photo size</span>
+      <select id="setSize">
+        <option value="1366x768">1366 × 768</option>
+        <option value="1920x1080">1920 × 1080</option>
+        <option value="2560x1440">2560 × 1440</option>
+        <option value="3840x2160">3840 × 2160</option>
+      </select></label>
+    <label class="row"><input type="checkbox" id="setAutostart">
+      <span data-i18n="autostart">Start on login (needed for the schedule after reboot)</span></label>
+    <p class="hint" data-i18n="autostartHint">Only registered when you turn it on here. The schedule itself stays off unless you enable it on the main screen.</p>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <p class="hint" id="dataPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About / photo credit</h2>
+    <p class="about-text" data-i18n="aboutText">Wallpaper changer for Linux. Random photos from your own folder, or online photos from Lorem Picsum (picsum.photos) — free to use, photographer credit shown in the app. On KDE Plasma the wallpaper is set on every screen through the Plasma shell; GNOME, XFCE, Cinnamon, MATE, LXQt, Sway and Hyprland are supported as far as their tools allow. The schedule is off by default and only runs while the app is open.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer><span id="status"></span><span class="spacer"></span><span>omawallpaper-v3 · v0.3.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
