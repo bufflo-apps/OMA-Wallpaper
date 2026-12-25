@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v3",
  "display_version": "0.3.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Wallpaper changer core only: random photo from my folder (subfolders optional, scan cap 20000, click list item to set exact photo), online photo from Lorem Picsum without a key (author credit + source page shown, newest 30 downloads kept), previous wallpaper (history 50), schedule OFF by default (user enables interval 5-1440 min + source, runs only while app is open, timer starts when enabled). KDE Plasma first: qdbus evaluateScript on every desktop + read-back verify, plasma-apply-wallpaperimage fallback; GNOME/Cinnamon/MATE gsettings, XFCE xfconf-query, LXQt pcmanfm-qt, Sway swaymsg, Hyprland hyprpaper, unknown DE feh/xwallpaper temporary with notice. Progress/done/failed with method and install hints. Pastel caramel landscape icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Wallpaper",
